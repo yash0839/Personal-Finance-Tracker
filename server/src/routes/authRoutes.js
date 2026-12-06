@@ -6,7 +6,18 @@ const {
   loginUser,
 } = require("../controllers/authController");
 
+const protect = require("../middleware/authMiddleware");
+
 router.post("/register", registerUser);
 router.post("/login", loginUser);
+
+// Protected test route
+router.get("/profile", protect, (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "You accessed a protected route!",
+    userId: req.user.id,
+  });
+});
 
 module.exports = router;
