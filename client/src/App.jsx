@@ -1,18 +1,23 @@
+
+import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
+import TransactionList from "./components/TransactionList";
+
 function App() {
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
-      <div className="mx-auto max-w-4xl rounded-2xl bg-white p-8 shadow-lg">
-        <h1 className="text-3xl font-bold text-orange-500">
-          Personal Finance Tracker
-        </h1>
+    <div className="min-h-screen bg-gray-50">
+      <Navbar />
 
-        <p className="mt-3 text-gray-600">
-          Manage your income, expenses and budget in one place.
-        </p>
+      <div className="flex">
+        <Sidebar />
 
-        <button className="mt-6 rounded-lg bg-orange-500 px-6 py-3 font-semibold text-white hover:bg-orange-600">
-          Get Started
-        </button>
+        <main className="flex-1 p-8 min-w-0">
+          <h1 className="text-2xl font-bold text-gray-800 mb-6">
+            Transactions
+          </h1>
+
+          <TransactionList />
+        </main>
       </div>
     </div>
   );
