@@ -1,25 +1,60 @@
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
-import TransactionList from "./components/TransactionList";
 
-function App() {
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import Transactions from "./pages/Transactions";
+
+function ProtectedLayout({ children }) {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
 
       <div className="flex">
         <Sidebar />
-
-        <main className="flex-1 p-8 min-w-0">
-          <h1 className="text-2xl font-bold text-gray-800 mb-6">
-            Transactions
-          </h1>
-
-          <TransactionList />
+        <main className="flex-1 min-w-0 p-6">
+          {children}
         </main>
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        <Route
+          path="/"
+          element={
+            <ProtectedLayout>
+              <Dashboard />
+            </ProtectedLayout>
+          }
+        />
+
+        <Route
+          path="/transactions"
+          element={
+            <ProtectedLayout>
+              <Transactions />
+            </ProtectedLayout>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

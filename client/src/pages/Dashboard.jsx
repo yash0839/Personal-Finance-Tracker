@@ -17,6 +17,8 @@ function Dashboard() {
     totalExpenses: 0,
     balance: 0,
     savings: 0,
+    savingsRate: 0,
+    totalTransactions: 0,
   });
 
   const [transactions, setTransactions] = useState([]);
@@ -27,12 +29,10 @@ function Dashboard() {
   const fetchSummary = async () => {
     try {
       const response = await API.get("/transactions/summary");
+
       setSummary(response.data.summary);
     } catch (error) {
-      setError(
-        error.response?.data?.message ||
-          "Unable to load dashboard summary"
-      );
+      console.error("Summary Error:", error);
     }
   };
 
@@ -79,6 +79,7 @@ function Dashboard() {
         </p>
 
         {/* Summary Cards */}
+
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard
             title="Total Balance"
@@ -109,11 +110,43 @@ function Dashboard() {
           />
         </div>
 
+        {/* Savings Overview */}
+        <div className="bg-white p-5 rounded-xl shadow-sm mt-6">
+          <h2 className="text-lg font-semibold text-gray-800">
+            Savings Overview
+          </h2>
+
+          <div className="flex justify-between mt-4">
+            <span className="text-gray-500">Savings Rate</span>
+
+            <span className="font-bold text-green-600">
+              {summary.savingsRate}%
+            </span>
+          </div>
+
+          <div className="w-full bg-gray-200 rounded-full h-3 mt-3">
+            <div
+              className="bg-green-500 h-3 rounded-full"
+              style={{
+                width: `${Math.max(
+                  0,
+                  Math.min(summary.savingsRate, 100)
+                )}%`,
+              }}
+            />
+          </div>
+
+          <p className="text-sm text-gray-500 mt-3">
+            Total transactions: {summary.totalTransactions}
+          </p>
+        </div>
+
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
           <ExpensePieChart transactions={transactions} />
           <MonthlyBarChart transactions={transactions} />
         </div>
+
       </div>
     </div>
   );

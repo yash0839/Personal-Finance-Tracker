@@ -7,15 +7,9 @@ const connectDB = async () => {
 
     console.log("MongoDB Connected Successfully!");
   } catch (error) {
-    console.error("MongoDB Connection Failed:", error.message);
+    console.error("MongoDB Connection Failed:", error);
     process.exit(1);
   }
 };
 
 module.exports = connectDB;
-
-
-// Call this only when your application terminates
-// export async function disconnectFromMongoDB() {
-//   await client.close();
-// }
