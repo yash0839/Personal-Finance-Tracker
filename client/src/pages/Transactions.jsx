@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import API from "../services/api";
+import AddTransaction from "../components/AddTransaction";
 
 function Transactions() {
   const [transactions, setTransactions] = useState([]);
@@ -91,7 +92,7 @@ function Transactions() {
 
         {/* Transaction List */}
         <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
-
+<AddTransaction onSuccess={fetchTransactions} />
           {loading ? (
             <p className="p-6 text-center">Loading transactions...</p>
           ) : error ? (
