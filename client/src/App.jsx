@@ -7,6 +7,8 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Transactions from "./pages/Transactions";
+import Settings from "./pages/Settings";
+import Reports from "./pages/Reports";
 
 function ProtectedLayout({ children }) {
   const token = localStorage.getItem("token");
@@ -53,6 +55,26 @@ function App() {
             </ProtectedLayout>
           }
         />
+
+        <Route
+          path="/reports"
+          element={
+            <ProtectedLayout>
+              <Reports />
+            </ProtectedLayout>
+          }
+        />
+
+        <Route
+          path="/settings"
+          element={
+            <ProtectedLayout>
+              <Settings />
+            </ProtectedLayout>
+          }
+        />
+
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
